@@ -120,11 +120,12 @@ def carregar(con, tipo, arquivos):
                 raise ValueError(f"{caminho.name}: separadores decimais mistos.")
             valor = "replace(trim(km), ',', '.')" if decimais == [","] else "trim(km)"
             numero = f"try_cast({valor} AS DOUBLE)"
-            extras.append(f"CASE WHEN isfinite({numero}) THEN {numero} END AS km")
+            # Manter a ocorrência e a amostra bruta para a auditoria, sem inferir o km pelo módulo.
+            extras.append(f"CASE WHEN isfinite({numero}) AND {numero} >= 0 THEN {numero} END AS km")
             if tipo == "ocorrencia":
                 extras.append("km AS _km_original")
         if tipo == "causas_tipos":
-            excluir.extend(c for c in nomes if re.search(r"mort[oa]|ferid[oa]|obito", c))
+            excluir.extend(c for c in nomes if re.search(r"mort[oa]|ferid[oa]|obito|vitima", c))
         campos = "*" + (f" EXCLUDE ({', '.join(excluir)})" if excluir else "")
         tabela_sql = f"parte_{tipo}_{i}"
         con.execute(f"CREATE TEMP TABLE {tabela_sql} AS SELECT {', '.join([campos, *extras])} FROM {origem}")
@@ -177,6 +178,12 @@ def gerar_fato(con, destino):
 
 
 def auditar(con, pasta, tokens, arquivos):
+    if con.execute("""
+        SELECT count(*) FROM fato
+        WHERE km < 0 OR NOT isfinite(km)
+           OR least(mortos, feridos, feridos_leves, feridos_graves) < 0
+    """).fetchall()[0][0]:
+        raise ValueError("A fato contém km inválido ou contagem negativa de vítimas.")
     con.execute((SQL / "auditoria.sql").read_text(encoding="utf-8"))
     anual = registros(con, "FROM auditoria ORDER BY ano")
     totais = {campo: sum(linha[campo] or 0 for linha in anual) for campo in (
@@ -306,7 +313,7 @@ def relatorio(con, resumo, arquivos, opcionais):
         tabela(["Campo", "Chaves com valores distintos"], resumo["chaves_com_diferenca_por_campo"].items()),
         "## Rodovias e coordenadas",
         f"BR permanece textual, com {fmt(total['br_nula'])} nulos e {fmt(total['br_zero'])} "
-        "valores iguais a 0 preservados. O km é DOUBLE. Valores não interpretáveis permanecem "
+        "valores iguais a 0 preservados. O km é DOUBLE. Valores negativos, não finitos ou ilegíveis ficam "
         "como NULL. A tabela mostra os valores originais agrupados.",
         tabela(["Ano", "km original", "Quantidade"],
                ([r["ano"], r["valor"], r["quantidade"]] for r in resumo["km_invalidos"])),

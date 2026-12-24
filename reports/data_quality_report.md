@@ -87,26 +87,43 @@ Após a deduplicação, há **35 linhas excedentes por ano + id**. A tabela indi
 
 ## Rodovias e coordenadas
 
-BR permanece textual, com 12 nulos e 1.615 valores iguais a 0 preservados. O km é DOUBLE. Valores não interpretáveis permanecem como NULL. A tabela mostra os valores originais agrupados.
+BR permanece textual, com 12 nulos e 1.615 valores iguais a 0 preservados. O km é DOUBLE. Valores negativos, não finitos ou ilegíveis ficam como NULL. A tabela mostra os valores originais agrupados.
 
 | Ano | km original | Quantidade |
 | --- | --- | --- |
 | 2007 | (null) | 5 |
 | 2008 | (null) | 3 |
+| 2008 | -124.7 | 1 |
+| 2008 | -687.4 | 1 |
+| 2009 | -124.7 | 1 |
+| 2009 | -192.6 | 1 |
+| 2009 | -213.2 | 1 |
+| 2009 | -631.3 | 1 |
+| 2009 | -687.4 | 3 |
 | 2012 | (null) | 4 |
+| 2012 | -120.1 | 1 |
+| 2012 | -137.2 | 1 |
+| 2012 | -574.5 | 1 |
+| 2012 | -870.3 | 1 |
+| 2013 | -128.2 | 1 |
+| 2013 | -136.1 | 1 |
+| 2013 | -456.3 | 1 |
+| 2014 | -129.7 | 1 |
+| 2014 | -143.7 | 1 |
+| 2014 | -831.5 | 1 |
 
 Latitude e longitude são anuladas separadamente fora dos intervalos de −90 a 90 e −180 a 180 ou quando não numéricas. Ausências originais não contam como anulações. Linhas afetadas contam a união dos dois erros. O retângulo de −35 a 6 e −75 a −33 é uma aproximação geográfica, sem teste de fronteira. Até 2016 não há coordenadas.
 
 | Ano | km nulo | BR nula | BR 0 | UF nula | UF inválida | Lat. anulada | Lon. anulada | Linhas afetadas | Pares no retângulo |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 2007 | 5 | 5 | 0 | 5 | 0 | 0 | 0 | 0 | 0 |
-| 2008 | 3 | 3 | 6 | 3 | 0 | 0 | 0 | 0 | 0 |
-| 2009 | 0 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2008 | 5 | 3 | 6 | 3 | 0 | 0 | 0 | 0 | 0 |
+| 2009 | 7 | 0 | 48 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2010 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2011 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2012 | 4 | 4 | 8 | 4 | 0 | 0 | 0 | 0 | 0 |
-| 2013 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
-| 2014 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2012 | 8 | 4 | 8 | 4 | 0 | 0 | 0 | 0 | 0 |
+| 2013 | 3 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 2014 | 3 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2015 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2016 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | 2017 | 0 | 0 | 146 | 0 | 0 | 5 | 33 | 33 | 89.514 |
@@ -152,13 +169,13 @@ Percentuais calculados sobre as linhas gravadas. Os 100% de ausência nos cinco 
 | Ano | km | municipio | causa_acidente | tipo_acidente | classificacao_acidente | condicao_meteorologica |
 | --- | --- | --- | --- | --- | --- | --- |
 | 2007 | 0,0039% | 0,0000% | 0,0000% | 0,0000% | 0,0039% | 0,0180% |
-| 2008 | 0,0021% | 0,0000% | 0,0000% | 0,0000% | 0,0007% | 0,0035% |
-| 2009 | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0013% | 0,0025% |
+| 2008 | 0,0035% | 0,0000% | 0,0000% | 0,0000% | 0,0007% | 0,0035% |
+| 2009 | 0,0044% | 0,0000% | 0,0000% | 0,0000% | 0,0013% | 0,0025% |
 | 2010 | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0060% |
 | 2011 | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0021% | 0,0016% |
-| 2012 | 0,0022% | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0027% |
-| 2013 | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0005% | 0,0000% |
-| 2014 | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0065% | 0,0024% |
+| 2012 | 0,0043% | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0027% |
+| 2013 | 0,0016% | 0,0000% | 0,0000% | 0,0000% | 0,0005% | 0,0000% |
+| 2014 | 0,0018% | 0,0000% | 0,0000% | 0,0000% | 0,0065% | 0,0024% |
 | 2015 | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0008% | 0,0025% |
 | 2016 | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0010% | 0,0031% |
 | 2017 | 0,0000% | 0,0000% | 0,0000% | 0,0000% | 0,0011% | 0,0000% |

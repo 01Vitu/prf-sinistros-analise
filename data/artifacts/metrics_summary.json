@@ -10,9 +10,9 @@
     "feridos_leves": 1293626,
     "uf_nula": 12,
     "br_nula": 12,
-    "km_nulo": 12,
+    "km_nulo": 31,
     "br_zero": 1615,
-    "algum_nulo": 12,
+    "algum_nulo": 31,
     "tres_nulos": 12
   },
   "validacao": {
@@ -29,7 +29,7 @@
     }
   },
   "nulos_uf_br_km": {
-    "mesmas_linhas": true,
+    "mesmas_linhas": false,
     "ids_por_ano": [
       {
         "ano": 2007,

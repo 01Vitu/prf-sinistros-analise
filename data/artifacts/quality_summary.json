@@ -4,7 +4,7 @@
     "gravadas": 2262302,
     "duplicatas_exatas": 0,
     "datas_divergentes": 0,
-    "km_nulo": 12,
+    "km_nulo": 31,
     "uf_nula": 12,
     "uf_invalida": 0,
     "br_nula": 12,
@@ -106,7 +106,7 @@
       "feridos_leves": 60144,
       "feridos_graves": 24495,
       "mortos": 6914,
-      "km_nulo": 3,
+      "km_nulo": 5,
       "br_nula": 3,
       "br_zero": 6,
       "uf_nula": 3,
@@ -146,7 +146,7 @@
       "feridos_leves": 67451,
       "feridos_graves": 26067,
       "mortos": 7341,
-      "km_nulo": 0,
+      "km_nulo": 7,
       "br_nula": 0,
       "br_zero": 48,
       "uf_nula": 0,
@@ -266,7 +266,7 @@
       "feridos_leves": 76177,
       "feridos_graves": 28291,
       "mortos": 8663,
-      "km_nulo": 4,
+      "km_nulo": 8,
       "br_nula": 4,
       "br_zero": 8,
       "uf_nula": 4,
@@ -306,7 +306,7 @@
       "feridos_leves": 76848,
       "feridos_graves": 26962,
       "mortos": 8426,
-      "km_nulo": 0,
+      "km_nulo": 3,
       "br_nula": 0,
       "br_zero": 4,
       "uf_nula": 0,
@@ -346,7 +346,7 @@
       "feridos_leves": 74596,
       "feridos_graves": 26236,
       "mortos": 8234,
-      "km_nulo": 0,
+      "km_nulo": 3,
       "br_nula": 0,
       "br_zero": 2,
       "uf_nula": 0,
@@ -947,9 +947,94 @@
       "quantidade": 3
     },
     {
+      "ano": 2008,
+      "valor": "-124.7",
+      "quantidade": 1
+    },
+    {
+      "ano": 2008,
+      "valor": "-687.4",
+      "quantidade": 1
+    },
+    {
+      "ano": 2009,
+      "valor": "-124.7",
+      "quantidade": 1
+    },
+    {
+      "ano": 2009,
+      "valor": "-192.6",
+      "quantidade": 1
+    },
+    {
+      "ano": 2009,
+      "valor": "-213.2",
+      "quantidade": 1
+    },
+    {
+      "ano": 2009,
+      "valor": "-631.3",
+      "quantidade": 1
+    },
+    {
+      "ano": 2009,
+      "valor": "-687.4",
+      "quantidade": 3
+    },
+    {
       "ano": 2012,
       "valor": "(null)",
       "quantidade": 4
+    },
+    {
+      "ano": 2012,
+      "valor": "-120.1",
+      "quantidade": 1
+    },
+    {
+      "ano": 2012,
+      "valor": "-137.2",
+      "quantidade": 1
+    },
+    {
+      "ano": 2012,
+      "valor": "-574.5",
+      "quantidade": 1
+    },
+    {
+      "ano": 2012,
+      "valor": "-870.3",
+      "quantidade": 1
+    },
+    {
+      "ano": 2013,
+      "valor": "-128.2",
+      "quantidade": 1
+    },
+    {
+      "ano": 2013,
+      "valor": "-136.1",
+      "quantidade": 1
+    },
+    {
+      "ano": 2013,
+      "valor": "-456.3",
+      "quantidade": 1
+    },
+    {
+      "ano": 2014,
+      "valor": "-129.7",
+      "quantidade": 1
+    },
+    {
+      "ano": 2014,
+      "valor": "-143.7",
+      "quantidade": 1
+    },
+    {
+      "ano": 2014,
+      "valor": "-831.5",
+      "quantidade": 1
     }
   ],
   "anuario": "https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/diest-arquivos/anuario-2025_final.html/@@display-file/file#page=13",
@@ -1027,5 +1112,5 @@
       "diferenca_pct": 0.0
     }
   ],
-  "tamanho_parquet_bytes": 48028411
+  "tamanho_parquet_bytes": 48029169
 }

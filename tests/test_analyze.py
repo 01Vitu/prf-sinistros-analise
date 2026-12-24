@@ -59,7 +59,11 @@ def test_series_e_recortes_publicados():
             """).fetchall() == [(0,)]
         for nome in ("matriz_hora_dia_uf", "perfil_fatores_uf", "causas_top_bat_uf"):
             assert con.execute(f"SELECT sum(ocorrencias) FROM {nome}").fetchall() == [(632713,)]
-    assert resumo["nulos_uf_br_km"]["mesmas_linhas"]
+    # Além das 12 ausências conjuntas, o ETL anulou 19 km negativos sem alterar UF ou BR.
+    t = resumo["totais_nacionais"]
+    assert t["uf_nula"] == t["br_nula"] == t["tres_nulos"] == 12
+    assert t["algum_nulo"] == t["km_nulo"] == 31
+    assert resumo["nulos_uf_br_km"]["mesmas_linhas"] is False
     assert sum(g["quantidade"] for g in resumo["nulos_uf_br_km"]["ids_por_ano"]) == 12
     assert resumo["chaves_repetidas"]["chaves"] == 35
     assert all(g["ano"] < 2017 for g in resumo["chaves_repetidas"]["por_ano"])

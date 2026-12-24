@@ -5,6 +5,7 @@ import duckdb
 import pytest
 
 from src import etl, profile_raw
+from src.geo_dim import UFS
 
 
 def escrever(raw, nome, colunas, linhas):
@@ -74,3 +75,60 @@ def test_inventario_obrigatorio(tmp_path):
     (tmp_path / "reports/raw_schema_inventory.json").write_text(json.dumps({"arquivos": []}))
     with pytest.raises(ValueError, match="inventário"):
         etl.executar(tmp_path)
+
+
+def test_km_na_fato_real():
+    arquivo = etl.ROOT / "data/processed/fato_ocorrencias.parquet"
+    if not arquivo.is_file():
+        pytest.skip("A fato individual não é versionada. Execute src/etl.py para validá-la.")
+
+    with duckdb.connect() as con:
+        con.read_parquet(str(arquivo)).create_view("fato")
+        invalidos, nulos, originais, convertidos, faixas_indevidas = con.execute("""
+            SELECT countif(km IS NOT NULL AND (km < 0 OR NOT isfinite(km))),
+                   countif(km IS NULL),
+                   countif(km IS NULL AND uf IS NULL AND br IS NULL),
+                   countif(km IS NULL AND uf IS NOT NULL AND br IS NOT NULL AND ano < 2017),
+                   countif(km IS NULL AND (faixa_km_10 IS NOT NULL OR faixa_km_20 IS NOT NULL))
+            FROM fato
+        """).fetchone()
+    assert invalidos == 0
+    assert (nulos, originais, convertidos) == (31, 12, 19)
+    assert faixas_indevidas == 0
+
+
+def test_contrato_fato_27_ufs(tmp_path):
+    """Executa o ETL real em dados sintéticos, inclusive num clone sem a fato local."""
+    raw = tmp_path / "data/raw"
+    campos = ("id data_inversa dia_semana horario uf br km municipio causa_acidente tipo_acidente "
+              "classificacao_acidente fase_dia sentido_via condicao_metereologica tipo_pista "
+              "tracado_via uso_solo pessoas mortos feridos_leves feridos_graves ilesos ignorados feridos veiculos")
+    for ano, formato in [(2016, "%d/%m/%y"), (2017, "%Y-%m-%d"), (2026, "%Y-%m-%d")]:
+        linhas = []
+        for i, uf in enumerate(UFS):
+            data = f"01/01/{ano % 100}" if formato == "%d/%m/%y" else f"{ano}-01-01"
+            if i == 0:
+                data = {2016: "31/12/16", 2017: "2017-12-31", 2026: "2026-11-30"}[ano]
+            km = ["-870,3", "0", "(null)", "NaN", "inf", "21,4"][i % 6]
+            solo = "Rural" if ano < 2017 else ["Sim", "Não", "Não Informado", ""][i % 4]
+            linhas.append([i, data, "", "08:00:00", uf.uf, "010", km, "A", "B", "C", "D",
+                           "Dia", "Crescente", "Sol", "Dupla", "Reta", solo, 3, 1, 1, 1, 0, 0, 2, 1])
+        escrever(raw, f"ocorrencia/datatran{ano}.csv", campos, linhas)
+    assert profile_raw.main(raw, tmp_path / "reports") == 0
+    etl.executar(tmp_path)
+    with duckdb.connect() as con:
+        con.read_parquet(str(tmp_path / "data/processed/fato_ocorrencias.parquet")).create_view("f")
+        assert con.execute("SELECT count(*), count(DISTINCT f) FROM f").fetchall() == [(81, 81)]
+        assert con.execute("SELECT DISTINCT km FROM f ORDER BY km NULLS LAST").fetchall() == [
+            (0.0,), (21.4,), (None,)
+        ]
+        assert con.execute("SELECT count(*) FROM f WHERE km IS NULL AND faixa_km_10 IS NOT NULL").fetchall() == [(0,)]
+        assert set(con.execute("SELECT DISTINCT uf, regiao FROM f").fetchall()) == {
+            (u.uf, u.regiao) for u in UFS
+        }
+        assert set(con.execute("SELECT DISTINCT uso_solo FROM f").fetchall()) == {
+            ("Rural",), ("Urbano",), ("Não Informado",), (None,)
+        }
+        assert con.execute("SELECT DISTINCT ano, eh_periodo_bat, eh_ano_completo FROM f ORDER BY ano").fetchall() == [
+            (2016, False, True), (2017, True, True), (2026, True, False)
+        ]

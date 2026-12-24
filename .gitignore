@@ -1,7 +1,26 @@
+# Ambiente virtual e Python
 .venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Dados locais pesados (versiona data/artifacts/ e reports/figures/)
 data/raw/
 data/processed/
-__pycache__/
-.pytest_cache/
-*.pyc
+*.duckdb
+*.duckdb.wal
+
+# Segredos
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Sistema operacional e editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+AGENTS.md
