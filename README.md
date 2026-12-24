@@ -2,8 +2,7 @@
 
 **Quais trechos merecem uma investigação de segurança viária?** O painel cruza frequência, gravidade e localização de **2.262.302 sinistros** nas **27 UFs**. A série começa em 2007 e vai até 30/11/2026. O ranking compara trechos de 10 e 20 km nos nove anos completos do BAT, de 2017 a 2025.
 
-**Streamlit Community Cloud** · _Link a inserir após a publicação_
-[Executar localmente](#reprodutibilidade-windows-powershell) · [Auditoria dos dados](reports/data_quality_report.md) · [Consultas SQL](sql/) · [Testes](tests/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://SEU-SUBDOMINIO.streamlit.app)
 
 **Stack** · Python 3.12 · DuckDB · Parquet · Streamlit 1.69 · Plotly 7.3 · statsmodels · Matplotlib
 
