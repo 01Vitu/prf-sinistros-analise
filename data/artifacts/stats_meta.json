@@ -1,0 +1,105 @@
+{
+  "modelo": "statsmodels.Logit",
+  "desfecho": "eh_grave_ou_fatal",
+  "referencias": {
+    "regiao": "Sudeste",
+    "tipo_pista": "Dupla",
+    "uso_solo": "Urbano",
+    "fase_dia": "Pleno dia",
+    "condicao_meteorologica": "Céu Claro"
+  },
+  "preditores_binarios": [
+    "eh_fim_semana",
+    "tracado_curva",
+    "tracado_aclive",
+    "tracado_declive",
+    "tracado_em_obras",
+    "tracado_intersecao_de_vias"
+  ],
+  "limiar_raras_fracao": 0.005,
+  "categorias_em_outros": {
+    "regiao": [],
+    "tipo_pista": [],
+    "uso_solo": [],
+    "fase_dia": [],
+    "condicao_meteorologica": [
+      "Granizo",
+      "Neve",
+      "Vento"
+    ]
+  },
+  "n_base": 632713,
+  "n_efetivo": 632713,
+  "descartados_nulos": 0,
+  "eventos": 168835,
+  "convergiu": true,
+  "iteracoes": 5,
+  "pseudo_r2_mcfadden": 0.02571517882372143,
+  "diagnosticos": {
+    "posto": 24,
+    "numero_condicao": 33.49157225345041,
+    "vif_maximo": 1.4037441532093506,
+    "vif_por_termo": {
+      "regiao[Centro-Oeste]": 1.2602917001909975,
+      "regiao[Nordeste]": 1.3802376097815912,
+      "regiao[Norte]": 1.1460389861494722,
+      "regiao[Sul]": 1.4037441532093506,
+      "tipo_pista[Múltipla]": 1.138130026191074,
+      "tipo_pista[Simples]": 1.1816504150404898,
+      "uso_solo[Rural]": 1.1657297632815087,
+      "fase_dia[Amanhecer]": 1.0604088938824807,
+      "fase_dia[Anoitecer]": 1.0530829774179427,
+      "fase_dia[Plena Noite]": 1.1502206338213528,
+      "condicao_meteorologica[Chuva]": 1.096711331897331,
+      "condicao_meteorologica[Garoa/Chuvisco]": 1.0343479254001289,
+      "condicao_meteorologica[Ignorado]": 1.0177011704938095,
+      "condicao_meteorologica[Nevoeiro/Neblina]": 1.0221815813336756,
+      "condicao_meteorologica[Nublado]": 1.0819787288466614,
+      "condicao_meteorologica[Outros]": 1.003220983627558,
+      "condicao_meteorologica[Sol]": 1.0905394542709739,
+      "eh_fim_semana": 1.0154497372452074,
+      "tracado_curva": 1.1082895385825717,
+      "tracado_aclive": 1.0126767629451718,
+      "tracado_declive": 1.022180133737078,
+      "tracado_em_obras": 1.0030106405872579,
+      "tracado_intersecao_de_vias": 1.0430297881111474
+    },
+    "separacao_detectada": false,
+    "metodo_separacao": "Viabilidade linear das margens assinadas"
+  },
+  "avisos": [
+    "Associações condicionais entre sinistros registrados. Não representam efeitos causais.",
+    "Sem volume médio diário (VMD) ou fluxo, não se estima risco por veículo ou por km percorrido.",
+    "IC de Wald com erros padrão convencionais. Dependência espacial ou temporal pode afetar a precisão.",
+    "Valores p iguais a zero indicam limite de precisão numérica. Os seis testes são exploratórios."
+  ],
+  "qui_quadrado": "Pearson sem correção, categorias originais, exclusão por par de nulos e vazios.",
+  "criterio_logit": "Casos completos do modelo. Categorias abaixo de 0,5% reunidas em Outros. Cada flag binária contrasta presença com ausência, mantendo as demais constantes.",
+  "anos": [
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "recorte": "BAT desde 2017, anos completos, UF preenchida",
+  "flags_tracado": {
+    "tracado_aclive": 39488.0,
+    "tracado_cruzamento": 0.0,
+    "tracado_curva": 119966.0,
+    "tracado_declive": 50348.0,
+    "tracado_desvio_temporario": 2168.0,
+    "tracado_em_obras": 9417.0,
+    "tracado_intersecao_de_vias": 38759.0,
+    "tracado_ponte": 5653.0,
+    "tracado_reta": 431167.0,
+    "tracado_retorno_regulamentado": 12134.0,
+    "tracado_rotatoria": 14916.0,
+    "tracado_tunel": 306.0,
+    "tracado_viaduto": 8014.0
+  }
+}

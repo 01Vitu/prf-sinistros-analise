@@ -1,0 +1,220 @@
+{
+  "totais_nacionais": {
+    "data_min": "2007-01-01",
+    "data_max": "2026-11-30",
+    "ocorrencias": 2262302,
+    "com_vitima": 1206581,
+    "grave_ou_fatal": 429348,
+    "mortos": 133320,
+    "feridos_graves": 442423,
+    "feridos_leves": 1293626,
+    "uf_nula": 12,
+    "br_nula": 12,
+    "km_nulo": 12,
+    "br_zero": 1615,
+    "algum_nulo": 12,
+    "tres_nulos": 12
+  },
+  "validacao": {
+    "ufs": 27,
+    "somas_ocorrencias": {
+      "serie_anual_nacional": 2262302,
+      "uf_resumo_anual": 2262290,
+      "serie_mensal_uf": 2262290,
+      "hotspots_10km": 629102,
+      "hotspots_20km": 630317,
+      "matriz_hora_dia_uf": 632713,
+      "perfil_fatores_uf": 632713,
+      "causas_top_bat_uf": 632713
+    }
+  },
+  "nulos_uf_br_km": {
+    "mesmas_linhas": true,
+    "ids_por_ano": [
+      {
+        "ano": 2007,
+        "quantidade": 5,
+        "ids": [
+          "217981",
+          "238324",
+          "260039",
+          "261456",
+          "280321"
+        ]
+      },
+      {
+        "ano": 2008,
+        "quantidade": 3,
+        "ids": [
+          "348761",
+          "372626",
+          "392093"
+        ]
+      },
+      {
+        "ano": 2012,
+        "quantidade": 4,
+        "ids": [
+          "1060316",
+          "1069183",
+          "1112105",
+          "1151743"
+        ]
+      }
+    ]
+  },
+  "chaves_repetidas": {
+    "chaves": 35,
+    "linhas": 70,
+    "por_ano": [
+      {
+        "ano": 2007,
+        "taxonomia_causa": "BR-Brasil",
+        "chaves": 4,
+        "linhas": 8
+      },
+      {
+        "ano": 2008,
+        "taxonomia_causa": "BR-Brasil",
+        "chaves": 5,
+        "linhas": 10
+      },
+      {
+        "ano": 2010,
+        "taxonomia_causa": "BR-Brasil",
+        "chaves": 4,
+        "linhas": 8
+      },
+      {
+        "ano": 2011,
+        "taxonomia_causa": "BR-Brasil",
+        "chaves": 4,
+        "linhas": 8
+      },
+      {
+        "ano": 2012,
+        "taxonomia_causa": "BR-Brasil",
+        "chaves": 7,
+        "linhas": 14
+      },
+      {
+        "ano": 2013,
+        "taxonomia_causa": "BR-Brasil",
+        "chaves": 3,
+        "linhas": 6
+      },
+      {
+        "ano": 2014,
+        "taxonomia_causa": "BR-Brasil",
+        "chaves": 4,
+        "linhas": 8
+      },
+      {
+        "ano": 2015,
+        "taxonomia_causa": "BR-Brasil",
+        "chaves": 3,
+        "linhas": 6
+      },
+      {
+        "ano": 2016,
+        "taxonomia_causa": "BR-Brasil",
+        "chaves": 1,
+        "linhas": 2
+      }
+    ],
+    "ressalva": "Os registros diferem em atributos e foram preservados. Em v2/v3, ano + id não garante unicidade. Auditar chaves e granularidade antes de JOINs com pessoas ou causas. Nunca somar vítimas ou ocorrências a partir da ponte."
+  },
+  "bases_opcionais": {
+    "tem_fato_pessoas": false,
+    "tem_bridge_causas_tipos": false
+  },
+  "hotspots": {
+    "bat_anos_completos": 632713,
+    "sem_uf": 0,
+    "br_invalida": 1407,
+    "br_nula": 0,
+    "br_zero": 1407,
+    "excluidas_br_apos_uf": 1407,
+    "excluidas_km_apos_br": 0,
+    "elegiveis_trechos": 631306,
+    "sem_coord_antes_filtros": 54,
+    "sem_coord_e_br_invalida": 1,
+    "coordenadas_nulas_2017": 33,
+    "excluidas_mediana_mapa": 53,
+    "por_escala": [
+      {
+        "largura_km": 10,
+        "trechos_publicados": 5787,
+        "ranqueados": 4195,
+        "trechos_sem_ponto": 0,
+        "ocorrencias_publicadas": 629102,
+        "sem_coord_nos_trechos_publicados": 52,
+        "sem_coord_nos_trechos_ranqueados": 50,
+        "ocorrencias_abaixo_5": 2204
+      },
+      {
+        "largura_km": 20,
+        "trechos_publicados": 3184,
+        "ranqueados": 2363,
+        "trechos_sem_ponto": 0,
+        "ocorrencias_publicadas": 630317,
+        "sem_coord_nos_trechos_publicados": 52,
+        "sem_coord_nos_trechos_ranqueados": 51,
+        "ocorrencias_abaixo_5": 989
+      }
+    ],
+    "metodo": "BAT, anos completos. Trechos [km inicial, km inicial + largura). Índice analítico de 13 pontos por morte, 5 por ferido grave e 1 por ferido leve. Ranking denso decrescente do índice por 100 ocorrências. Mínimos de 20 para 10 km e 30 para 20 km. Abaixo de cinco ocorrências o trecho não é publicado. Medianas só usam pares válidos. Sem VMD, os rankings não medem risco por veículo."
+  },
+  "comparativo_ytd": {
+    "ano_anterior": 2025,
+    "ano_atual": 2026,
+    "mes_inicio": 1,
+    "mes_fim": 11,
+    "metricas": {
+      "ocorrencias": {
+        "anterior": 65741,
+        "atual": 67389,
+        "diferenca": 1648,
+        "variacao_pct": 2.5068070154089535
+      },
+      "com_vitima": {
+        "anterior": 55663,
+        "atual": 56926,
+        "diferenca": 1263,
+        "variacao_pct": 2.269011731311643
+      },
+      "mortos": {
+        "anterior": 5471,
+        "atual": 5612,
+        "diferenca": 141,
+        "variacao_pct": 2.577225370133431
+      },
+      "feridos_graves": {
+        "anterior": 18165,
+        "atual": 18439,
+        "diferenca": 274,
+        "variacao_pct": 1.5083952656206991
+      },
+      "feridos_leves": {
+        "anterior": 57285,
+        "atual": 58794,
+        "diferenca": 1509,
+        "variacao_pct": 2.6341974338832155
+      }
+    }
+  },
+  "achados_readme": [
+    "Em 2025, a PRF registrou 72.529 sinistros e 6.043 mortes nas rodovias federais.",
+    "De janeiro a novembro, os sinistros passaram de 65.741 em 2025 para 67.389 em 2026 (2,51% de variação). As mortes passaram de 5.471 para 5.612.",
+    "Em 2017–2025, 168.835 dos 632.713 sinistros analisados (26,68%) tiveram morte ou ferimento grave.",
+    "Em 2017–2025, a BR-020 em BA, do km 80 até antes do km 90, atingiu o maior índice ponderado por 100 ocorrências (1.635,0) entre trechos de 10 km com ao menos 20 registros. O trecho teve 20 sinistros e 17 mortes.",
+    "Entre os sinistros de 2017–2025, a razão de chances ajustada de desfecho grave ou fatal em pista simples frente à dupla foi 1,59 (IC 95% de 1,57 a 1,61)."
+  ],
+  "notas": [
+    "A série nacional inclui UFs nulas. As séries por UF exigem UF preenchida.",
+    "Letalidade é o número de mortos por 100 ocorrências. Severidade soma mortos e feridos graves por 100 ocorrências.",
+    "YoY e média móvel usam ocorrências de anos fechados consecutivos. YTD compara os mesmos meses.",
+    "O e-DAT em 2015 altera a cobertura de sinistros sem vítimas. A transição BR-Brasil/BAT em 2017 impede a unificação de categorias de causa ou tipo. A série exibe as quebras para contextualizar variações.",
+    "As causas do BAT usam somente a causa principal da fato. Os resultados estatísticos expressam associações."
+  ]
+}
